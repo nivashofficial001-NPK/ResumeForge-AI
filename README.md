@@ -1,254 +1,215 @@
-🚀 ResumeForge AI
+# ResumeForge AI
 
-Build Smarter. Apply Better. Get Hired.
-
-An AI-Powered Resume Builder & ATS Compatibility Analyzer
-
-<p align="center">"Python" (https://img.shields.io/badge/Python-3.11+-blue)
-"React" (https://img.shields.io/badge/React-TypeScript-blue)
-"FastAPI" (https://img.shields.io/badge/Backend-FastAPI-green)
-"SQLite" (https://img.shields.io/badge/Database-SQLite-lightgrey)
-"License" (https://img.shields.io/badge/License-MIT-yellow)
-
-</p>---
-
-📌 Project Overview
-
-ResumeForge AI is a full-stack, AI-powered resume-building platform designed to help students, fresh graduates, and professionals create structured, professional, and ATS-friendly resumes.
-
-The platform combines resume generation, intelligent content suggestions, job description matching, and ATS compatibility analysis into one application.
-
-Users can create resumes, select professional templates, improve their content, analyze job requirements, and export their resumes as PDF documents.
-
-🎯 Problem Statement
-
-Many students and job seekers struggle with:
-
-- Creating professional resumes.
-- Understanding ATS resume requirements.
-- Identifying relevant job-description keywords.
-- Writing effective professional summaries.
-- Presenting technical projects and skills.
-- Formatting resumes consistently.
-
-Traditional resume creation tools often require manual formatting and provide limited job-specific guidance.
-
-💡 Proposed Solution
-
-ResumeForge AI provides a centralized platform that simplifies the resume creation and improvement process.
-
-The system allows users to enter their information, select professionally designed templates, receive AI-powered writing suggestions, and evaluate keyword compatibility against job descriptions.
-
-✨ Key Features
-
-1. Smart Resume Builder
-
-- Personal information management.
-- Education and experience sections.
-- Technical skills and projects.
-- Certifications and achievements.
-- Real-time resume preview.
-
-2. Professional Template Library
-
-- Modern Professional.
-- Classic Corporate.
-- Minimal Clean.
-- Software Developer.
-- Academic / Fresher.
-
-3. ATS Compatibility Analyzer
-
-- Keyword coverage analysis.
-- Missing keyword detection.
-- Resume section validation.
-- Formatting checks.
-- Improvement recommendations.
-
-4. Job Description Matcher
-
-- Job description analysis.
-- Required skills extraction.
-- Matched and missing skills.
-- Resume-job compatibility insights.
-
-5. AI Resume Assistant
-
-- Professional summary improvement.
-- Experience bullet rewriting.
-- Action verb suggestions.
-- Grammar and clarity improvements.
-- Optional local AI using Ollama.
-
-6. PDF Export
-
-- Professional A4 resume generation.
-- Multiple page support.
-- Consistent formatting.
-- Downloadable PDF documents.
-
-🏗️ System Architecture
-
-          USER
-           |
-           v
-    REACT FRONTEND
-           |
-           v
-      FASTAPI API
-           |
-    +------+------+
-    |      |      |
-    v      v      v
-   ATS    AI    RESUME
- ENGINE ENGINE SERVICE
-    |      |      |
-    +------+------+
-           |
-           v
-     PDF GENERATOR
-           |
-           v
-      SQLITE DB
-
-🛠️ Technology Stack
-
-Layer| Technology
-Frontend| React
-Language| TypeScript
-Styling| Tailwind CSS
-Backend| Python
-API| FastAPI
-Database| SQLite
-ORM| SQLAlchemy
-AI| Ollama
-PDF| ReportLab
-Testing| Pytest, Vitest
-Version Control| Git & GitHub
-
-📂 Project Structure
-
-resumeforge-ai/
-│
-├── frontend/
-├── backend/
-├── templates/
-├── docs/
-├── tests/
-├── .env.example
-├── .gitignore
-├── README.md
-└── LICENSE
-
-⚙️ Installation
-
-Prerequisites
-
-- Python 3.11+
-- Node.js LTS
-- npm
-- Git
-
-Clone Repository
-
-git clone YOUR_REPOSITORY_URL
-cd resumeforge-ai
-
-Backend Setup
-
-cd backend
-python -m venv .venv
-
-Windows:
-
-.\.venv\Scripts\Activate.ps1
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-Start backend:
-
-uvicorn app.main:app --reload
-
-Frontend Setup
-
-Open a new terminal:
-
-cd frontend
-npm install
-npm run dev
-
-Application URLs
-
-- Frontend: http://localhost:5173
-- Backend: http://localhost:8000
-- API Docs: http://localhost:8000/docs
-
-🧪 Testing
-
-Backend:
-
-cd backend
-pytest -v
-
-Frontend:
-
-cd frontend
-npm run test
-
-Production build:
-
-cd frontend
-npm run build
-
-🔒 Privacy & Security
-
-- Local-first data storage.
-- Input validation.
-- Environment-based configuration.
-- No hardcoded API credentials.
-- Optional AI processing.
-- User control over resume information.
-
-🗺️ Future Enhancements
-
-- DOCX Resume Export.
-- Resume PDF Parsing.
-- Advanced Job Matching.
-- Multiple User Authentication.
-- Cloud Database Integration.
-- Interview Preparation Assistant.
-- More Professional Templates.
-
-📸 Screenshots
-
-Add actual application screenshots here after implementation.
-
-Dashboard| Resume Builder
-Coming Soon| Coming Soon
-
-ATS Analyzer| Resume Preview
-Coming Soon| Coming Soon
-
-🤝 Contributing
-
-Contributions, feature suggestions, and bug reports are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Run the tests.
-5. Submit a pull request.
-
-📄 License
-
-This project is licensed under the MIT License.
+A **local-first, privacy-focused, AI-powered ATS-friendly resume builder** built with **React + TypeScript + FastAPI + SQLite + ReportLab**, with optional **Google Gemini API** integration for AI writing assistance, ATS scoring review, and resume optimization. All core non-AI features work offline without an API key.
 
 ---
 
-<p align="center">ResumeForge AI
+## Key Features
 
-Build Smarter. Apply Better. Get Hired.
+- **Dashboard**: Total resumes, saved job matches, quick ATS analyzer access, **AI Build Full Resume** button, recent resumes with completeness bars, and privacy-safe activity feed.
+- **Full AI Resume Generator (`/generate`)**: Enter only your key details (name, target role, skills, and brief education/experience/project notes)—Google Gemini automatically writes, structures, categorizes skills, saves to SQLite, displays a live A4 preview, and offers instant **Edit in Builder**, **Download PDF**, and **Check ATS Score** actions.
+- **Resume Builder & Live A4 Preview**:
+  - Personal info (name, email, phone, location, LinkedIn URL, GitHub URL)
+  - Professional summary
+  - Add/remove repeatable sections: Work Experience, Education, Technical Skills, Projects, Certifications, and Languages
+  - Zod + React Hook Form validation
+  - Debounced autosave with clear save status indicator
+  - Live A4 preview with zoom controls
+- **3 ATS-Readable Templates**:
+  - **Modern Professional** (clean sans-serif hierarchy with blue accents)
+  - **Classic ATS** (traditional serif centered layout)
+  - **Minimal Clean** (airy typography with subtle slate dividers)
+- **Resume Template Upload Tab (`/templates`)**: Upload your own `.pdf`, `.docx`, `.txt`, or `.md` resume/template (max 5 MB) to extract section order, heading labels, font style, header alignment, and accent color. Customize the format and click **Build Resume With This Template**—both Live Preview and exported PDF match your template format.
+- **PDF Export (ReportLab)**: Clickable links, clean A4 margins, pagination handling, sanitized filenames, and verified text extraction compatibility across all built-in and uploaded custom templates.
+- **Deterministic + Gemini AI ATS Score Checker**: Transparent keyword coverage formula (`matched unique keywords / total unique keywords * 100`), case-insensitive matching, duplicate protection, section/formatting checks, action verb suggestions, **plus optional Gemini AI deep review** (readiness score, strengths, critical gaps, section feedback, bullet rewrite tips, and ATS checklist).
+- **Job Description Matcher**: Separates **Required** vs **Preferred** skills, extracts experience and education requirements, compares against your resume, and lets you save job comparisons locally.
+- **Google Gemini AI Assistant**: Configurable Gemini model (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`), masked API key storage, connection health check, timeout handling, strict truthfulness guardrails (never invents experience, metrics, skills, or credentials), and graceful rule-based fallback when no key is configured.
+- **Settings & Privacy**: Local SQLite storage stats, JSON backup export, and full local data deletion controls.
 
-</p>
+---
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    User["Browser (User)"] --> Frontend["React + TypeScript + Vite (localhost:5173)"]
+    Frontend -->|"REST JSON / PDF (Axios)"| Backend["FastAPI Backend (127.0.0.1:8000)"]
+    Backend --> Services["Services: CRUD, ATS Engine, Job Matcher, PDF (ReportLab)"]
+    Services --> DB[("Local SQLite DB\n(Alembic Migrations)")]
+    Backend -->|"Optional HTTPS"| Gemini["Google Gemini API\n(gemini-2.5-flash)"]
+```
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 18, TypeScript, Vite 6, Tailwind CSS 3, shadcn/ui (Radix UI), React Router 6, Axios, React Hook Form, Zod, Lucide Icons |
+| **Backend** | Python 3.13 (3.11+ compatible), FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, SQLite, Uvicorn, HTTPX |
+| **PDF Generation** | ReportLab, pypdf (text extraction verification) |
+| **AI (Optional)** | Google Gemini REST API (`GEMINI_API_KEY`) + rule-based fallback |
+| **Testing** | Pytest, pytest-asyncio, Vitest, React Testing Library |
+
+---
+
+## Installation Instructions
+
+### Prerequisites
+- **Python 3.11+** (tested with Python 3.13)
+- **Node.js 20+** and npm
+- **Git**
+- *(Optional)* **Ollama** for local AI writing assistance
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/YOUR_USERNAME/resumeforge-ai.git
+cd resumeforge-ai
+```
+
+### 2. Backend Setup
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+```
+
+### 3. Frontend Setup
+```powershell
+cd ..\frontend
+npm install
+# Note: On Windows PowerShell if script execution is restricted, use: npm.cmd install
+```
+
+### 4. Environment Configuration (Optional)
+Copy `.env.example` to `.env` if you want to customize defaults:
+```powershell
+copy .env.example .env
+```
+
+---
+
+## Running the Application
+
+### Start Backend (Terminal 1)
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+- API Docs (Swagger UI): http://127.0.0.1:8000/docs
+- Health Check: http://127.0.0.1:8000/api/health
+
+### Start Frontend (Terminal 2)
+```powershell
+cd frontend
+npm run dev
+# Or on Windows PowerShell with restricted script execution: npm.cmd run dev
+```
+- App URL: http://127.0.0.1:5173 (or http://localhost:5173)
+
+---
+
+## Optional Google Gemini API Setup
+
+Core features (resume builder, uploaded templates, PDF export, deterministic ATS analyzer, job matcher) work **100% without an API key**.
+
+To enable Gemini AI writing suggestions, AI ATS review, and one-click ATS optimization:
+1. Create a Gemini API key at https://aistudio.google.com/apikey
+2. Either paste it in **Settings → Google Gemini API Configuration** and click **Save & Verify**, **or** add it to `.env`:
+   ```env
+   GEMINI_API_KEY=your_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   ```
+3. Your API key is never returned in plain text to the browser or written to logs.
+
+---
+
+## API Endpoints Overview
+
+See [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) for full request/response schemas.
+
+- `GET /api/health` — Backend health check
+- `GET /api/dashboard` — KPIs, recent resumes, activity feed, AI availability
+- `GET /api/resumes` — List all resumes
+- `POST /api/resumes` — Create a resume
+- `GET /api/resumes/{id}` — Retrieve full resume with nested sections
+- `PUT /api/resumes/{id}` — Update resume
+- `DELETE /api/resumes/{id}` — Delete resume (cascades child records)
+- `POST /api/resumes/{id}/duplicate` — Duplicate a resume
+- `GET /api/resumes/{id}/pdf?template=modern|classic|minimal` — Download ATS-readable A4 PDF
+- `POST /api/ats/analyze` — Run deterministic ATS analysis
+- `GET /api/jobs` — List saved job comparisons
+- `POST /api/jobs/match` — Match resume against job description
+- `DELETE /api/jobs/{id}` — Delete saved job
+- `GET /api/ai/status` — Check local Ollama availability
+- `POST /api/ai/improve` — Run AI writing improvement (with fallback)
+- `POST /api/ai/action-verbs` — Detect weak phrases and suggest strong verbs
+- `GET /api/settings` / `PUT /api/settings` — Read/update local AI settings
+- `GET /api/settings/export` — Export all resumes as JSON
+- `DELETE /api/settings/data` — Wipe all local user data
+
+---
+
+## Testing
+
+See [TESTING.md](./TESTING.md) for full details.
+
+```powershell
+# Backend tests
+cd backend
+.\.venv\Scripts\pytest.exe -v
+
+# Frontend tests
+cd frontend
+npm.cmd test
+npm.cmd run build
+```
+
+---
+
+## Screenshots
+
+> Add your screenshots after launching the app locally:
+> - `docs/screenshots/dashboard.png` — Dark navy SaaS dashboard
+> - `docs/screenshots/builder.png` — Split-pane Resume Builder & Live A4 Preview
+> - `docs/screenshots/ats-analyzer.png` — ATS Analyzer keyword coverage report
+> - `docs/screenshots/job-matcher.png` — Job Description Matcher
+
+---
+
+## Privacy & Security
+
+- **Local-only storage**: Resumes, jobs, and preferences live in `backend/data/resumeforge.db`.
+- **No cloud telemetry or paid APIs**: Nothing leaves your machine unless you explicitly configure a remote Ollama URL.
+- **Safe logging**: Personal resume content is never written to logs.
+- **No fabricated authentication claims**: This is a single-user local-first application and does not include multi-user authentication.
+- **Full control**: Export all data to JSON or permanently delete everything from **Settings**.
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+| --- | --- |
+| `npm.ps1 cannot be loaded` on Windows PowerShell | Use `npm.cmd` instead of `npm` (e.g., `npm.cmd run dev`, `npm.cmd test`). |
+| Frontend cannot reach backend | Ensure FastAPI is running on `http://127.0.0.1:8000` and `CORS_ORIGINS` includes your frontend URL. |
+| Ollama shows "Offline Mode Active" | Totally normal if Ollama is not installed. Non-AI features and rule-based writing fallback remain active. |
+| Database schema errors | Run `alembic upgrade head` inside `backend/`. |
+
+---
+
+## Future Improvements
+
+- Additional resume templates (Two-Column Sidebar, Academic CV)
+- Drag-and-drop section reordering
+- Direct `.docx` import to populate resume builder forms
+- Optional encrypted local database backups
+- Playwright end-to-end browser verification suite
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
