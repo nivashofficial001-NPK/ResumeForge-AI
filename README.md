@@ -171,11 +171,24 @@ npm.cmd run build
 
 ## Screenshots
 
-> Add your screenshots after launching the app locally:
-> - `docs/screenshots/dashboard.png` — Dark navy SaaS dashboard
-> - `docs/screenshots/builder.png` — Split-pane Resume Builder & Live A4 Preview
-> - `docs/screenshots/ats-analyzer.png` — ATS Analyzer keyword coverage report
-> - `docs/screenshots/job-matcher.png` — Job Description Matcher
+<p align="center">
+  <strong>Dashboard — Local-First Studio</strong><br />
+  <img src="docs/screenshots/dashboard.jpg" alt="ResumeForge AI Dashboard" width="90%" />
+</p>
+
+<br />
+
+<p align="center">
+  <strong>Resume Builder &amp; Live A4 Preview</strong><br />
+  <img src="docs/screenshots/builder.png" alt="ResumeForge AI Resume Builder and Live A4 Preview" width="90%" />
+</p>
+
+<br />
+
+<p align="center">
+  <strong>ATS Score Checker (Gemini AI)</strong><br />
+  <img src="docs/screenshots/ats-checker.png" alt="ResumeForge AI ATS Score Checker" width="90%" />
+</p>
 
 ---
 
