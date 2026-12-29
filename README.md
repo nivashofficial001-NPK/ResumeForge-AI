@@ -1,6 +1,31 @@
-# ResumeForge AI
+<div align="center">
 
-A **local-first, privacy-focused, AI-powered ATS-friendly resume builder** built with **React + TypeScript + FastAPI + SQLite + ReportLab**, with optional **Google Gemini API** integration for AI writing assistance, ATS scoring review, and resume optimization. All core non-AI features work offline without an API key.
+<h1>
+  ResumeForge AI&nbsp;
+  <img src="docs/logo.svg" alt="ResumeForge AI Logo" width="38" height="38" align="absmiddle" />
+</h1>
+
+<p>
+  A <strong>local-first, privacy-focused, AI-powered ATS-friendly resume builder</strong> built with <strong>React + TypeScript + FastAPI + SQLite + ReportLab</strong>, with optional <strong>Google Gemini API</strong> integration for AI writing assistance, ATS scoring review, and resume optimization.<br />
+  All core non-AI features work offline without an API key.
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=0b162c" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/SQLite-Local_DB-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Google_Gemini-AI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
+  <img src="https://img.shields.io/badge/Vitest-Testing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/License-MIT-2563eb?style=for-the-badge" alt="MIT License" />
+</p>
+
+</div>
 
 ---
 
